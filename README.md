@@ -71,8 +71,10 @@ The repository includes a Makefile with convenient commands for common tasks:
 | `make dock-preview` | Preview Dock configuration changes (dry-run) |
 | `make dock-apply` | Apply Dock configuration |
 | `make dock-restore` | Restore Dock to macOS defaults |
+| `make disk-tidy-install` | Schedule a weekly cache cleanup (runs only when free space is under 50 GiB) |
+| `make disk-tidy-uninstall` | Remove the weekly cache cleanup |
 | `make test` | Run all tests |
-| `make test-unit` | Run unit tests for install.sh |
+| `make test-unit` | Run unit tests (bats) |
 | `make test-brewfile` | Validate Brewfile syntax |
 | `make test-zsh` | Syntax check zsh configuration |
 | `make clean` | Remove temporary installation directory |
@@ -94,6 +96,12 @@ make dock-apply
 
 # Restore Dock to macOS defaults
 make dock-restore
+
+# Schedule the weekly cache cleanup (log: ~/Library/Logs/disk-tidy.log)
+make disk-tidy-install
+
+# Preview the cleanup steps without running them
+bash scripts/disk-tidy.sh --force --dry-run
 
 # Run all tests
 make test
@@ -280,7 +288,7 @@ brew install bats-core
 # Run all tests
 make test
 
-# Run unit tests for install.sh
+# Run unit tests (bats)
 make test-unit
 
 # Validate Brewfile syntax (requires ~/.Brewfile)
@@ -294,7 +302,7 @@ make test-zsh
 
 ```bash
 # Run all tests
-bats tests/install.bats
+bats tests/
 
 # Run specific tests matching a pattern
 bats tests/install.bats -f "Dock configuration"

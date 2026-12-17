@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: `make disk-tidy-install` copies the script to ~/.local/bin,
+     replaces __HOME__ and loads this. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.dotfiles.disk-tidy</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/.local/bin/disk-tidy.sh</string>
+  </array>
+  <!-- Mondays 10:00; launchd runs a missed run when the Mac wakes. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>10</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <!-- The script writes its own log; this catches launch errors only. -->
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/disk-tidy.out.log</string>
+</dict>
+</plist>
