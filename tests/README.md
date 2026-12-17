@@ -1,6 +1,6 @@
 # Testing Documentation
 
-This directory contains unit tests for the dotfiles installation script.
+This directory contains unit tests for the dotfiles installation script (`install.bats`) and the weekly cache cleanup (`disk-tidy.bats`).
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ brew install bats-core
 ### Run all tests
 
 ```bash
-bats tests/install.bats
+bats tests/
 ```
 
 ### Run specific tests
@@ -74,6 +74,15 @@ The test suite covers the following scenarios:
 
 - ✅ Handles complete workflow with Dock configuration and cleanup
 - ✅ Copies dotfiles to home directory correctly
+
+### 5. Disk Cleanup Tests (`disk-tidy.bats`)
+
+- Parses `mise prune --dry-run` output and never lists python
+- Skips when free space is above the threshold
+- `--dry-run` runs no cleanup step
+- Rejects unknown arguments and a threshold that is not a whole number
+
+None of these tests deletes anything.
 
 ## Test Structure
 
@@ -153,7 +162,7 @@ jobs:
       - name: Install BATS
         run: brew install bats-core
       - name: Run tests
-        run: bats tests/install.bats
+        run: bats tests/
 ```
 
 ## Troubleshooting
